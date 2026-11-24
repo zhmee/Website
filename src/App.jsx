@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import "./App.css";
+import { FaLinkedin } from "react-icons/fa";
+import { FiMail } from "react-icons/fi";
 
 const BASE = import.meta.env.BASE_URL;
 const RESUME = `${BASE}Michelle_Resume.pdf`;
 const DIVIDER = `${BASE}Divider.svg`;
 const NAME = "Michelle ";
 const EMAIL = "mz625@cornell.edu";
+const LINKEDIN = "https://www.linkedin.com/in/michelle-zhao1/";
 
 // Divider
 function SectionDivider() {
@@ -339,6 +342,21 @@ export default function App() {
                 rel="noreferrer"
               >
                 View résumé ↗
+              </a>
+            </div>
+            <div className="hero-socials">
+              <a
+                href={LINKEDIN}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+              >
+                <FaLinkedin />
+              </a>
+
+              <a href={`mailto:${EMAIL}`} aria-label="Email" title="Email">
+                <FiMail />
               </a>
             </div>
           </div>
