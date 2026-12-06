@@ -682,7 +682,18 @@ section[id] {
   font-weight: 700;
   white-space: nowrap;
 }
+.showcase-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
 
+@media (max-width: 700px) {
+  .showcase-github {
+    align-self: flex-end;
+  }
+}
 .showcase-notes {
   max-width: 750px;
   margin: 26px auto 0;

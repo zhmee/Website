@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-import { FaLinkedin } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { FiMail } from "react-icons/fi";
 
 const BASE = import.meta.env.BASE_URL;
@@ -97,7 +97,6 @@ const experiences = [
   },
 ];
 
-// Project data
 const projects = [
   {
     title: "FloraSense",
@@ -108,6 +107,7 @@ const projects = [
       "A full-stack, user-centered flower gifting platform that turns natural language queries into personalized flower recommendations and visualizations, using TF-IDF, SVD, RAG, GloVe, and LLMs.",
     tags: ["Python", "React", "RAG", "NLP", "LLMs"],
     link: "https://florasense.4300showcase.infosci.cornell.edu/",
+    github: "https://github.com/zhmee/FloraSense",
   },
   {
     title: "CamlNom",
@@ -118,15 +118,17 @@ const projects = [
       "An OCaml dining exploration tool that helps students filter Cornell Dining options by cuisine and dietary restrictions. Features real-time menu updates via web scraping, community ratings and reviews, and customizable “plates” for sharing meal combinations.",
     tags: ["OCaml", "Web Scraping", "Full-Stack"],
     link: "https://github.com/zhmee/CamlNom",
+    github: "https://github.com/zhmee/CamlNom",
   },
   {
     title: "Cornell AutoBoat Website",
     category: "Web",
-    image: `${BASE}images/CornellAutoBoat.png`,
+    image: `${BASE}images/CornellAB.png`,
     summary:
       "Led development of Cornell AutoBoat's new full-stack team website, built with React, Next.js, TypeScript, and CSS, with API integration.",
     tags: ["React", "Next.js", "TypeScript", "API Integration"],
-    link: "",
+    link: "https://www.cornellautoboat.com/",
+    github: "https://github.com/nlin0/cornellautoboat",
   },
 ];
 
@@ -247,17 +249,18 @@ function ProjectShowcase({ project, index, total }) {
             ))}
           </div>
 
-          {project.details && (
-            <button
-              className="showcase-details-button"
-              type="button"
-              aria-expanded={expanded}
-              aria-controls={panelId}
-              onClick={() => setExpanded((prev) => !prev)}
-            >
-              {expanded ? "Hide project notes −" : "Explore project notes +"}
-            </button>
-          )}
+          <div className="project-links">
+            {project.github && (
+              <a href={project.github} target="_blank" rel="noreferrer">
+                GitHub ↗
+              </a>
+            )}
+            {project.link && project.link !== project.github && (
+              <a href={project.link} target="_blank" rel="noreferrer">
+                Live site ↗
+              </a>
+            )}
+          </div>
         </div>
 
         {expanded && project.details && (
