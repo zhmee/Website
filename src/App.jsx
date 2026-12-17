@@ -79,7 +79,7 @@ const experiences = [
     ],
   },
   {
-    role: "Research Assistant",
+    role: "Research Intern",
     company: "NSF REU · UMBC",
     dates: "Summer 2025",
     kind: "Research",
