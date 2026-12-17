@@ -130,7 +130,7 @@ const projects = [
     category: "Web",
     image: `${BASE}images/CornellAB.png`,
     summary:
-      "Led development of Cornell AutoBoat's new full-stack team website, built with React, Next.js, TypeScript, and CSS, with API integration.",
+      "Led development of Cornell University AutoBoat Student Project Team's new full-stack team website, built with React, Next.js, TypeScript, and CSS, with API integration. \n\n This website was created to show off the team's technical projects, assist with recruitment, and also entered into the annual International RoboBoat competition.",
     tags: ["React", "Next.js", "TypeScript", "API Integration"],
     link: "https://www.cornellautoboat.com/",
     embed: true,
