@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { FiMail } from "react-icons/fi";
+import { FiMail, FiZoomIn } from "react-icons/fi";
 
 const BASE = import.meta.env.BASE_URL;
 const RESUME = `${BASE}Michelle_Resume.pdf`;
@@ -71,6 +71,8 @@ const experiences = [
     company: "Amazon",
     dates: "Jun – Aug 2026",
     kind: "Internship",
+    image: `${BASE}images/Amazon.png`,
+    imageAlt: "Machine learning forecasting pipeline",
     description: [
       "Built and deployed a Python forecasting model to predict operational volumes.",
       " Validated performance through backtesting and automated the forecasting pipeline.",
@@ -81,6 +83,8 @@ const experiences = [
     company: "NSF REU · UMBC",
     dates: "Summer 2025",
     kind: "Research",
+    image: `${BASE}images/UMBC.png`,
+    imageAlt: "Research poster",
     description: [
       "Developed PyTorch-based machine learning models to improve real-time imaging for proton beam radiotherapy",
       "Preprocessed and analyzed data and tuned models, increasing accuracy from 56% to 74%",
@@ -92,6 +96,7 @@ const experiences = [
     company: "Cornell University · CS 3110",
     dates: "Aug 2025 – Present",
     kind: "Teaching",
+    imageAlt: "Functional programming course",
     description:
       "Help students develop their functional programming skills through office hours and course support.",
   },
@@ -104,7 +109,7 @@ const projects = [
     videoId: "bneQWj1GAnw",
     videoCover: `${BASE}images/FloraSense.png`,
     summary:
-      "A full-stack, user-centered flower gifting platform that turns natural language queries into personalized flower recommendations and visualizations, using TF-IDF, SVD, RAG, GloVe, and LLMs.",
+      "A full-stack, user-centered flower gifting platform that turns natural language queries into personalized flower recommendations and visualizations, using TF-IDF, SVD, RAG, GloVe, and LLMs. \n\n Users can input any occassion, purpose, or preferences to receive flower gift suggestions or even explore the hidden meanings of their favorite flower combinations by creating their own bouquet in the bouquet builder!",
     tags: ["Python", "React", "RAG", "NLP", "LLMs"],
     link: "https://florasense.4300showcase.infosci.cornell.edu/",
     github: "https://github.com/zhmee/FloraSense",
@@ -115,7 +120,7 @@ const projects = [
     videoId: "jeUbrv5UHGo",
     videoCover: `${BASE}images/camlNom.png`,
     summary:
-      "An OCaml dining exploration tool that helps students filter Cornell Dining options by cuisine and dietary restrictions. Features real-time menu updates via web scraping, community ratings and reviews, and customizable “plates” for sharing meal combinations.",
+      "An OCaml dining exploration tool that helps students filter Cornell Dining options by cuisine and dietary restrictions. Features real-time menu updates via web scraping, community ratings and reviews, and customizable “plates” for sharing meal combinations. \n\n This project was inspired by my time at Cornell, dining with my friends and the process we always went through discussing our dining options and finding somewhere that satisfied all of our preferences!",
     tags: ["OCaml", "Web Scraping", "Full-Stack"],
     link: "https://github.com/zhmee/CamlNom",
     github: "https://github.com/zhmee/CamlNom",
@@ -125,7 +130,7 @@ const projects = [
     category: "Web",
     image: `${BASE}images/CornellAB.png`,
     summary:
-      "Led development of Cornell AutoBoat's new full-stack team website, built with React, Next.js, TypeScript, and CSS, with API integration.",
+      "Led development of Cornell University AutoBoat Student Project Team's new full-stack team website, built with React, Next.js, TypeScript, and CSS, with API integration. \n\n This website was created to show off the team's technical projects, assist with recruitment, and also entered into the annual International RoboBoat competition.",
     tags: ["React", "Next.js", "TypeScript", "API Integration"],
     link: "https://www.cornellautoboat.com/",
     github: "https://github.com/nlin0/cornellautoboat",
@@ -152,6 +157,41 @@ function Photo({ src, alt, className = "" }) {
       onError={() => setFailed(true)}
       loading="lazy"
     />
+  );
+}
+
+// Click a picture to view it full screen
+function ExpandableImage({ src, alt }) {
+  const dialogRef = useRef(null);
+
+  return (
+    <>
+      <button
+        type="button"
+        className="image-expand"
+        onClick={() => dialogRef.current.showModal()}
+        aria-label={`Enlarge image: ${alt}`}
+      >
+        <Photo src={src} alt={alt} className="experience-image" />
+        <span className="image-expand-tag" aria-hidden="true">
+          <FiZoomIn />
+          Enlarge
+        </span>
+      </button>
+
+      {/* Clicking anywhere (or pressing Esc) closes it */}
+      <dialog
+        ref={dialogRef}
+        className="lightbox"
+        onClick={() => dialogRef.current.close()}
+        aria-label={alt}
+      >
+        <img src={src} alt={alt} />
+        <button type="button" className="lightbox-close" aria-label="Close">
+          ×
+        </button>
+      </dialog>
+    </>
   );
 }
 
@@ -370,9 +410,10 @@ export default function App() {
             <div className="hero-photo-frame">
               <Photo
                 src={`${BASE}images/Cornell.png`}
-                alt="Cornell campus"
+                alt="Cornell campus, photographed by Michelle Zhao"
                 className="hero-photo"
               />
+              <span className="photo-credit">Photo of Cornell by Me!</span>
             </div>
 
             <div className="interest-note">
@@ -486,6 +527,14 @@ export default function App() {
                         ))}
                       </ul>
                     </div>
+                    {job.image && (
+                      <div className="experience-image-frame">
+                        <ExpandableImage
+                          src={job.image}
+                          alt={job.imageAlt || job.company}
+                        />
+                      </div>
+                    )}
                   </article>
                 ))}
               </div>

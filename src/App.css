@@ -984,3 +984,134 @@ iframe.showcase-image {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Experience images */
+.experience-item {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) minmax(0, 340px);
+  gap: 32px;
+  align-items: center;
+}
+
+.experience-image-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.experience-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
+  .experience-item {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .experience-image-frame {
+    max-width: 500px;
+  }
+}
+.photo-credit {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 2;
+  font-size: 12px;
+  font-weight: 500;
+  color: white;
+  background: rgba(0, 0, 0, 0.65);
+  padding: 5px 9px;
+  border-radius: 4px;
+  letter-spacing: 0.3px;
+}
+
+/* ---------- Click-to-enlarge images ---------- */
+
+.image-expand {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+/* keep the focus ring inside the frame so it isn't clipped */
+.image-expand:focus-visible {
+  outline-offset: -3px;
+}
+
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 56px 24px 24px;
+  border: 0;
+  background: rgba(1, 20, 34, 0.95);
+  cursor: zoom-out;
+}
+
+/* only set display when open, otherwise the closed dialog would show */
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* stop the page scrolling behind the open image */
+:root:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+/* "Enlarge" tag in the corner of clickable images */
+.image-expand {
+  position: relative;
+}
+
+.image-expand-tag {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.project-summary {
+  white-space: pre-line;
+}
