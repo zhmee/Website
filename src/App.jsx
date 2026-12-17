@@ -375,7 +375,7 @@ export default function App() {
                 href="#work"
                 onClick={() => setTab("projects")}
               >
-                Explore my work ↗
+                Explore my projects! ↗
               </a>
 
               <a
