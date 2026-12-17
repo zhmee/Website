@@ -109,7 +109,7 @@ const projects = [
     videoId: "bneQWj1GAnw",
     videoCover: `${BASE}images/FloraSense.png`,
     summary:
-      "A full-stack, user-centered flower gifting platform that turns natural language queries into personalized flower recommendations and visualizations, using TF-IDF, SVD, RAG, GloVe, and LLMs. \n\n Users can input any occassion, purpose, or preferences to receive flower gift suggestions or even explore the hidden meanings of their favorite flower combinations by creating their own bouquet in the bouquet builder!",
+      "A full-stack, user-centered flower gifting platform that turns natural language queries into personalized flower recommendations and visualizations, using TF-IDF, SVD, RAG, GloVe, and LLMs. \n\n Users can input any occasion, purpose, or preferences to receive flower gift suggestions or even explore the hidden meanings of their favorite flower combinations by creating their own bouquet in the bouquet builder!",
     tags: ["Python", "React", "RAG", "NLP", "LLMs"],
     link: "https://florasense.4300showcase.infosci.cornell.edu/",
     github: "https://github.com/zhmee/FloraSense",
@@ -130,12 +130,13 @@ const projects = [
     category: "Web",
     image: `${BASE}images/CornellAB.png`,
     summary:
-      "Led development of Cornell University AutoBoat Student Project Team's new full-stack team website, built with React, Next.js, TypeScript, and CSS, with API integration. \n\n This website was created to show off the team's technical projects, assist with recruitment, and also entered into the annual International RoboBoat competition.",
+      "Led development of Cornell AutoBoat's new full-stack team website, built with React, Next.js, TypeScript, and CSS, with API integration.",
     tags: ["React", "Next.js", "TypeScript", "API Integration"],
     link: "https://www.cornellautoboat.com/",
+    embed: true,
     github: "https://github.com/nlin0/cornellautoboat",
   },
-];
+]
 
 // Image with placeholder fallback
 function Photo({ src, alt, className = "" }) {
@@ -242,6 +243,35 @@ function VideoCover({ videoId, cover, title }) {
   );
 }
 
+// Inclusion of site embedding
+function SiteEmbed({ url, cover, title }) {
+  const [open, setOpen] = useState(false);
+
+  if (open) {
+    return (
+      <iframe className="showcase-image site-embed" src={url} title={title} />
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      className="video-cover"
+      onClick={() => setOpen(true)}
+      aria-label={`Open ${title} here`}
+    >
+      <Photo
+        src={cover}
+        alt={`${title} screenshot`}
+        className="showcase-image"
+      />
+      <span className="site-embed-tag" aria-hidden="true">
+        Click to explore the site
+      </span>
+    </button>
+  );
+}
+
 //  Project showcases
 function ProjectShowcase({ project, index, total }) {
   const [expanded, setExpanded] = useState(false);
@@ -271,6 +301,12 @@ function ProjectShowcase({ project, index, total }) {
             <VideoCover
               videoId={project.videoId}
               cover={project.videoCover || project.image}
+              title={project.title}
+            />
+          ) : project.embed ? (
+            <SiteEmbed
+              url={project.link}
+              cover={project.image}
               title={project.title}
             />
           ) : (
